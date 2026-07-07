@@ -1,0 +1,31 @@
+{
+  "entities": {
+    "Report": {
+      "title": "Report",
+      "description": "A pollution report submitted by a citizen",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "reporterUid": { "type": "string" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "landmark": { "type": "string" },
+        "wardName": { "type": "string" },
+        "userDescription": { "type": "string" },
+        "status": { "type": "string", "enum": ["submitted", "dispatched", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "aiAnalysis": { "type": "object" },
+        "resolutionDetails": { "type": "object" }
+      },
+      "required": ["id", "imageUrl", "latitude", "longitude", "landmark"]
+    }
+  },
+  "firestore": {
+    "reports/{reportId}": {
+      "schema": "Report",
+      "description": "Collection of pollution reports"
+    }
+  }
+}
